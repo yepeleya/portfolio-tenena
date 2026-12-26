@@ -11,6 +11,7 @@ import {
   lerp,
   nappe,
   piece,
+  pinceau,
   points,
   surface,
   versTete,
@@ -45,7 +46,7 @@ export function creerMascotte() {
     cv = document.createElement('canvas');
   cv.width = W;
   cv.height = H;
-  const g = cv.getContext('2d')!,
+  const g = pinceau(cv),
     Y0 = -0.13,
     Y1 = 1.74;
   const UV = (phi: number, y: number): Point => [((phi + Math.PI) / (2 * Math.PI)) * W, (1 - (y - Y0) / (Y1 - Y0)) * H];
@@ -91,7 +92,7 @@ export function creerMascotte() {
   const eV = document.createElement('canvas');
   eV.width = 1024;
   eV.height = 512;
-  const e = eV.getContext('2d')!;
+  const e = pinceau(eV);
   const P0 = -1.05,
     P1 = 1.05,
     E0 = 0.5,
@@ -474,6 +475,7 @@ export function creerMascotte() {
     clinA = -1,
     saut = -1,
     clinOeil = -1;
+  let images = 0;
   return {
     objet: racine,
     tete,
@@ -499,6 +501,8 @@ export function creerMascotte() {
       clinOeil = 0;
     },
     avancer(t: number, dt: number, calme = false) {
+      // Le visage est peint une seule fois : on le renvoie peu après, au cas où le premier envoi se serait perdu.
+      if (images < 90 && ++images % 30 === 0) tex.needsUpdate = true;
       dt = Math.min(dt, 0.04);
       for (const k of ['yaw', 'pitch'] as const) {
         vit[k] += ((but[k] - cur[k]) * 70 - vit[k] * 13) * dt;

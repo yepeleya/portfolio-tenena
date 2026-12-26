@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { PROFIL, clamp, lerp, section, type Point } from './formes';
+import { PROFIL, clamp, lerp, section, pinceau, type Point } from './formes';
 
 // Cheveux : une seule masse bouclée, sculptée d'un bloc ----------
 // Ligne d'implantation du logo : front arrondi, coin, tempe rentrée, patte, tour d'oreille, nuque. (degrés, hauteur)
@@ -128,7 +128,7 @@ export function boucles() {
     c = document.createElement('canvas');
   c.width = W;
   c.height = H;
-  const x = c.getContext('2d')!;
+  const x = pinceau(c);
   x.fillStyle = '#000';
   x.fillRect(0, 0, W, H);
   x.lineCap = 'round';

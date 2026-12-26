@@ -21,6 +21,12 @@ export const TRAITS = {
   blanc: 'M275 363C298 353 340 349 376 352C378 372 371 391 352 402C335 411 315 410 300 400C286 391 277 377 275 363z',
   sourcil: 'M264 316c28-17 55-23 88-19c6 1 7 1 20 5c10 3 12 2 12-9c0-13-8-18-30-20c-42-4-78 9-95 34c-8 12-7 15 5 9z',
 };
+/**
+ * Dessin destiné à devenir une texture. Il est gardé en mémoire centrale : sur certaines cartes graphiques,
+ * une toile accélérée envoyée à WebGL juste après avoir été peinte arrive noire.
+ */
+export const pinceau = (toile: HTMLCanvasElement) => toile.getContext('2d', { willReadFrequently: true })!;
+
 export type Point = [number, number];
 type NomTrait = keyof typeof TRAITS;
 export const cache: Partial<Record<NomTrait, Point[]>> = {};
