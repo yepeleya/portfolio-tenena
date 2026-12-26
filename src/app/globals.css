@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+@import '../styles/commun.css' layer(components);
+@import '../styles/accueil.css' layer(components);
+@import '../styles/etude.css' layer(components);
+@import '../styles/intro.css' layer(components);
+
+@theme {
+  --color-bleu: #1455e7;
+  --color-vert: #65921d;
+  --color-rouge: #da4a4a;
+  --color-noir: #080808;
+  --color-blanc: #ffffff;
+  --color-encre: #3b4150; /* texte courant sur blanc */
+  --color-brume: #b4bac6; /* texte courant sur noir */
+  --color-gris: #eef1f6;
+  --font-titre: var(--police-titre), 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-texte: var(--police-texte), system-ui, sans-serif;
+  --spacing-marge: clamp(18px, 3.3vw, 56px);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: #fff;
+  }
+  html.lenis {
+    height: auto;
+  }
+  .lenis-stopped {
+    overflow: clip;
+  }
+  body {
+    color: var(--color-noir);
+    font: 18px/1.55 var(--font-texte);
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titre);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 0.94;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(44px, 6.7vw, 104px);
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 4px solid var(--color-bleu);
+    outline-offset: 4px;
+    border-radius: 8px;
+  }
+  [data-fond='sombre'] :focus-visible {
+    outline-color: #fff;
+  }
+}

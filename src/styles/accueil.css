@@ -1,0 +1,626 @@
+/* ---------- ouverture ---------- */
+.heros {
+  /* Le slash, dessiné par ses quatre coins : --l sa demi-longueur, --e sa demi-épaisseur. */
+  --l: min(43svh, 29vw);
+  --e: calc(var(--l) * 0.118);
+  --cx: 76.5vw;
+  --cy: 55%;
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #fff;
+}
+.heros .slash {
+  position: absolute;
+  inset: 0;
+  background: var(--color-rouge);
+  clip-path: polygon(
+    calc(var(--cx) + var(--l) * 0.4525 - var(--e) * 0.8918) calc(var(--cy) - var(--l) * 0.8918 - var(--e) * 0.4525),
+    calc(var(--cx) + var(--l) * 0.4525 + var(--e) * 0.8918) calc(var(--cy) - var(--l) * 0.8918 + var(--e) * 0.4525),
+    calc(var(--cx) - var(--l) * 0.4525 + var(--e) * 0.8918) calc(var(--cy) + var(--l) * 0.8918 + var(--e) * 0.4525),
+    calc(var(--cx) - var(--l) * 0.4525 - var(--e) * 0.8918) calc(var(--cy) + var(--l) * 0.8918 - var(--e) * 0.4525)
+  );
+  will-change: clip-path;
+}
+.heros .chevron {
+  position: absolute;
+  top: 50%;
+  height: min(38vh, 25vw);
+  margin-top: calc(min(38vh, 25vw) * -0.5);
+  overflow: visible;
+  will-change: transform;
+}
+.heros .ouvre {
+  left: 2.2vw;
+}
+.heros .ferme {
+  right: 2.6vw;
+}
+.heros .mascotte {
+  position: absolute;
+  right: 7.5vw;
+  bottom: 0;
+  height: calc(min(84vh, 58vw) * 1.11);
+  width: calc(min(84vh, 58vw) * 0.74);
+  will-change: transform;
+}
+.heros .texte {
+  position: absolute;
+  left: 22.6vw;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 3;
+}
+.heros h1 {
+  font-size: min(6.6vw, 11.2vh);
+}
+.heros h1 > span {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.1em 0.2em 0;
+  margin-bottom: -0.24em;
+}
+.heros h1 b {
+  display: block;
+  font-weight: 900;
+}
+.heros .texte > p {
+  max-width: 27em;
+  margin: 30px 0 26px;
+  color: var(--color-encre);
+}
+
+/* ---------- réalisations ---------- */
+.realisations > h2 {
+  background: var(--color-rouge);
+  padding: 9vh var(--spacing-marge) 16vh;
+}
+.realisations > h2 > span {
+  display: block;
+  max-width: 13em;
+}
+.panneau {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--spacing-marge);
+  padding: 7vh 0 10vh var(--spacing-marge);
+  overflow: hidden;
+  background: var(--color-bleu);
+  color: #fff;
+}
+.panneau .infos {
+  align-self: center;
+}
+.panneau h3 {
+  font-size: clamp(36px, 4.6vw, 72px);
+}
+.panneau .infos p {
+  font-size: clamp(18px, 1.6vw, 23px);
+  line-height: 1.45;
+  margin: 22px 0 32px;
+  max-width: 21em;
+}
+.panneau .vitrine {
+  position: relative;
+  padding-top: min(17vw, 210px);
+}
+.panneau .mascotte {
+  position: absolute;
+  right: 16%;
+  top: 0;
+  width: min(25vw, 310px);
+  height: min(25vw, 310px);
+  will-change: transform;
+}
+.panneau .navigateur {
+  width: calc(100% + 24px);
+}
+.panneau .fenetre {
+  height: min(56vh, 44vw);
+}
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.duo article {
+  display: flex;
+  flex-direction: column;
+  padding: 80px var(--spacing-marge) 0;
+  overflow: hidden;
+}
+.duo h3 {
+  font-size: clamp(36px, 4vw, 62px);
+}
+.duo p {
+  margin: 18px 0 26px;
+  max-width: 24em;
+  font-size: clamp(18px, 1.4vw, 21px);
+  line-height: 1.45;
+}
+.duo .vitrine {
+  position: relative;
+  margin-top: auto;
+  padding-top: 56px;
+}
+.duo .fenetre {
+  height: 32vw;
+}
+.duo .navigateur {
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+}
+.duo .telephone {
+  position: absolute;
+  right: -10px;
+  bottom: -40px;
+  width: 26%;
+}
+
+/* ---------- laboratoire ---------- */
+.labo {
+  background: var(--color-noir);
+  color: #fff;
+  padding: 16vh var(--spacing-marge) 12vh;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 6vh var(--spacing-marge);
+  align-items: end;
+}
+.labo .tableau {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+.labo .tableau button {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  padding: 10% 10% 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  font-weight: 600;
+  font-size: clamp(13px, 1.15vw, 17px);
+  line-height: 1.15;
+  will-change: transform;
+}
+.labo .tableau button b {
+  font: 800 clamp(34px, 5vw, 78px) / 1 var(--font-titre);
+  letter-spacing: -0.02em;
+}
+.labo .tableau button[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 5px var(--color-noir),
+    0 0 0 9px #fff;
+  z-index: 2;
+}
+.labo .fiche {
+  grid-area: 1/3/3/6;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  transition:
+    background-color 0.35s,
+    color 0.35s;
+}
+.labo .fiche .mascotte {
+  position: absolute;
+  right: -6%;
+  bottom: 0;
+  height: 100%;
+  aspect-ratio: 0.86;
+}
+.labo .fiche .mots {
+  position: absolute;
+  left: 6%;
+  top: 7%;
+  width: 43%;
+}
+.labo .fiche h3 {
+  font-size: clamp(28px, 3.1vw, 48px);
+}
+.labo .fiche p {
+  margin-top: 12px;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.35;
+}
+.labo .familles {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  font-weight: 600;
+  font-size: 17px;
+}
+.labo .familles li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.labo .familles i {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+/* ---------- à propos ---------- */
+.apropos {
+  position: relative;
+  overflow: hidden;
+  padding: 16vh var(--spacing-marge) 14vh;
+}
+.apropos .portrait {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--spacing-marge);
+  align-items: center;
+}
+.apropos .rond {
+  position: relative;
+  width: 44vw;
+  max-width: 680px;
+  aspect-ratio: 1;
+  margin-left: -9vw;
+  border: 10px solid var(--color-noir);
+  border-radius: 50%;
+  background: var(--color-vert);
+  overflow: hidden;
+}
+.apropos .rond .mascotte {
+  position: absolute;
+  inset: 0;
+}
+.parcours {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-marge);
+  margin-top: 14vh;
+}
+.parcours li {
+  position: relative;
+  min-height: 250px;
+  padding: 92px 0 0 116px;
+}
+.parcours svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 250px;
+  overflow: visible;
+}
+.parcours h3 {
+  font-size: clamp(26px, 2.1vw, 32px);
+}
+.parcours p {
+  margin-top: 10px;
+  color: var(--color-encre);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* ---------- expériences ---------- */
+.experiences {
+  background: var(--color-rouge);
+  padding: 14vh var(--spacing-marge);
+}
+.essais {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 24px;
+  margin-top: 8vh;
+}
+.essai {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 300px;
+  padding: 28px;
+  border: 5px solid var(--color-noir);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.essai h3 {
+  font-size: clamp(26px, 2.1vw, 32px);
+  line-height: 1.1;
+}
+.essai .bas {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+}
+.essai .bouton {
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 16px;
+}
+.essai.regard {
+  grid-row: 1/3;
+  background: #fff;
+}
+.regard .tetes {
+  position: relative;
+  aspect-ratio: 4/2.2;
+  margin-bottom: 24px;
+}
+.regard .tetes canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.regard .dessins {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(4, 1fr);
+  place-items: center;
+}
+.regard .dessins img {
+  height: 90%;
+  width: auto;
+}
+.essai.elastique {
+  background: var(--color-bleu);
+  color: #fff;
+  touch-action: pan-y;
+}
+.elastique .barres {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5.5%;
+  margin-bottom: 20px;
+}
+.elastique .barres i {
+  width: 4.6%;
+  height: 52%;
+  min-height: 90px;
+  background: #fff;
+  transform: skewX(-27deg);
+}
+.elastique .barres i.rouge {
+  background: var(--color-rouge);
+}
+.essai.pluie {
+  background: var(--color-noir);
+  color: #fff;
+}
+.pluie canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- contact ---------- */
+.contact {
+  position: relative;
+  background: var(--color-bleu);
+  color: #fff;
+  overflow: hidden;
+  padding: 14vh var(--spacing-marge) 0;
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--spacing-marge);
+}
+.contact form {
+  display: grid;
+  gap: 22px;
+  max-width: 640px;
+  margin-block: 44px 14vh;
+}
+.contact label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.contact input:not([type='checkbox']),
+.contact textarea {
+  display: block;
+  width: 100%;
+  background: #fff;
+  color: var(--color-noir);
+  border: 4px solid var(--color-noir);
+  border-radius: 16px;
+  padding: 14px 18px;
+}
+.contact textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+.contact [aria-invalid='true'] {
+  border-color: #ffb3b3 !important;
+}
+.contact .erreur {
+  margin-top: 8px;
+  font-weight: 600;
+}
+.contact .mascotte {
+  position: absolute;
+  right: 3vw;
+  bottom: 0;
+  height: min(54vw, 760px);
+  width: min(38vw, 535px);
+}
+.piege {
+  position: absolute;
+  left: -9999px;
+}
+
+@media (max-width: 1023px) {
+  .labo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-block: 88px;
+  }
+  .labo .tableau {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .labo .tableau button {
+    grid-area: auto !important;
+    font-size: 14px;
+  }
+  .labo .tableau button b {
+    font-size: 11vw;
+  }
+  .labo .fiche {
+    grid-area: 1/1/2/4;
+    height: 54vw;
+    max-height: 300px;
+    position: sticky;
+    top: 12px;
+    z-index: 5;
+    margin-bottom: 6px;
+  }
+  .labo .fiche p {
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  .labo .fiche .mots {
+    width: 50%;
+  }
+  .parcours {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 820px) {
+  .heros {
+    --l: min(21svh, 50vw);
+    --cx: 74vw;
+    --cy: 74%;
+    min-height: 640px;
+  }
+  .heros .texte {
+    left: var(--spacing-marge);
+    right: var(--spacing-marge);
+    top: 84px;
+    transform: none;
+  }
+  .heros h1 {
+    font-size: min(12.2vw, 6.3vh);
+  }
+  .heros .texte > p {
+    font-size: 17px;
+    line-height: 1.45;
+    margin: 14px 0 16px;
+    max-width: none;
+  }
+  .heros .bouton {
+    min-height: 52px;
+  }
+  .heros .chevron {
+    height: 21vh;
+    top: auto;
+    bottom: 9vh;
+    margin: 0;
+  }
+  .heros .ouvre {
+    left: -9vw;
+  }
+  .heros .ferme {
+    right: -7vw;
+  }
+  .heros .mascotte {
+    height: calc(min(41vh, 100vw) * 1.11);
+    width: calc(min(41vh, 100vw) * 0.74);
+    right: 50%;
+    margin-right: calc(min(41vh, 100vw) * -0.37);
+  }
+  .realisations > h2 {
+    padding: 8vh var(--spacing-marge) 9vh;
+  }
+  .panneau {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 64px 0 64px var(--spacing-marge);
+  }
+  .panneau .infos {
+    padding-right: var(--spacing-marge);
+  }
+  .panneau .vitrine {
+    padding-top: 37vw;
+  }
+  .panneau .mascotte {
+    width: 54vw;
+    height: 54vw;
+    right: 8%;
+  }
+  .panneau .fenetre {
+    height: 62vw;
+  }
+  .duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .duo article {
+    padding-top: 64px;
+  }
+  .duo .fenetre {
+    height: 66vw;
+  }
+  .panneau .navigateur img,
+  .duo .navigateur img {
+    width: 170%;
+    max-width: none;
+  }
+  .apropos {
+    padding-block: 72px;
+  }
+  .apropos .portrait {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .apropos .rond {
+    width: 92vw;
+    margin-left: -20vw;
+    border-width: 7px;
+  }
+  .parcours {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 72px;
+  }
+  .parcours li {
+    min-height: 150px;
+    padding: 28px 0 0 88px;
+  }
+  .parcours svg {
+    height: 150px;
+  }
+  .experiences {
+    padding-block: 80px;
+  }
+  .essais {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .essai {
+    padding: 20px;
+  }
+  .essai.regard {
+    grid-row: auto;
+    min-height: 0;
+  }
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 80px;
+  }
+  .contact form {
+    margin-bottom: 0;
+  }
+  .contact .mascotte {
+    position: relative;
+    right: auto;
+    height: 96vw;
+    width: 72vw;
+    margin-inline: auto;
+  }
+}

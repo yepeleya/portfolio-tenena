@@ -1,0 +1,64 @@
+/* Visible seulement si le script de l'en-tête a posé data-intro sur <html>. */
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  color: #fff;
+  overflow: hidden;
+}
+html[data-intro] .intro {
+  display: block;
+  /* Filet de sécurité : si le script ne démarre jamais, le site apparaît quand même. */
+  animation: intro-fin 0.4s 9s forwards;
+}
+@keyframes intro-fin {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* Rien avant que le film ne démarre : juste le noir. */
+.intro:not([data-joue]) .logo,
+.intro:not([data-joue]) .saisie {
+  visibility: hidden;
+}
+.intro .volet {
+  position: absolute;
+  inset: 0;
+  background: var(--color-noir);
+  will-change: transform;
+}
+.intro .gauche {
+  clip-path: polygon(0 0, calc(50% + 26vh) 0, calc(50% - 26vh) 100%, 0 100%);
+}
+.intro .droite {
+  clip-path: polygon(calc(50% + 26vh - 1px) 0, 100% 0, 100% 100%, calc(50% - 26vh - 1px) 100%);
+}
+.intro .logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(76vw, 1000px);
+  transform: translate(-50%, -50%);
+}
+.intro .logo svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.intro .saisie {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max(6px, 0.7vw);
+  height: min(17vw, 220px);
+  background: #fff;
+}
+.intro .passer {
+  position: absolute;
+  right: var(--spacing-marge);
+  top: 24px;
+  padding: 14px 0;
+  font-weight: 600;
+}

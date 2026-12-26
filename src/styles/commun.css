@@ -1,0 +1,335 @@
+/* Éléments partagés par toutes les pages. */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 0 28px;
+  border-radius: 29px;
+  font-weight: 600;
+  font-size: 17px;
+  will-change: transform;
+}
+.bouton.bleu {
+  background: var(--color-bleu);
+  color: #fff;
+}
+.bouton.blanc {
+  background: #fff;
+  color: var(--color-noir);
+}
+.bouton.noir {
+  background: var(--color-noir);
+  color: #fff;
+}
+.bouton.contour {
+  border: 3px solid var(--color-noir);
+}
+.bouton[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.evitement {
+  position: fixed;
+  left: var(--spacing-marge);
+  top: -100px;
+  z-index: 120;
+}
+.evitement:focus {
+  top: 16px;
+}
+
+.mascotte {
+  overflow: hidden;
+}
+.mascotte > img {
+  position: absolute;
+  left: 50%;
+  max-width: none;
+  width: auto;
+  transform: translateX(-50%);
+}
+.mascotte > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mascotte[data-prete] > img {
+  display: none;
+}
+
+/* Mots des grands titres, chacun dans son masque. */
+.mot {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.06em 0.04em 0.2em 0;
+  margin: -0.06em -0.04em -0.2em 0;
+}
+.mot > span {
+  display: inline-block;
+}
+
+/* Fenêtre de navigateur autour des captures. */
+.navigateur {
+  display: block;
+  position: relative;
+  width: 100%;
+  background: #fff;
+  border: 5px solid var(--color-noir);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.navigateur > i {
+  display: block;
+  height: 40px;
+  background:
+    radial-gradient(circle at 24px 50%, var(--color-bleu) 7px, #0000 7.5px),
+    radial-gradient(circle at 48px 50%, var(--color-rouge) 7px, #0000 7.5px),
+    radial-gradient(circle at 72px 50%, var(--color-vert) 7px, #0000 7.5px), #fff;
+}
+.navigateur > .fenetre {
+  overflow: hidden;
+}
+.navigateur img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.telephone {
+  display: block;
+  position: relative;
+  border: 7px solid var(--color-noir);
+  border-radius: 34px;
+  overflow: hidden;
+  background: var(--color-noir);
+  aspect-ratio: 640 / 1385;
+}
+.telephone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* En-tête et menu */
+.entete {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 20px var(--spacing-marge);
+}
+.entete .logo svg {
+  display: block;
+  width: clamp(150px, 13.6vw, 200px);
+}
+.entete nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-weight: 600;
+  font-size: 17px;
+}
+.entete nav a:not(.bouton):hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.bouton-menu {
+  position: fixed;
+  right: var(--spacing-marge);
+  top: 20px;
+  z-index: 40;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 1.2, 0.4, 1),
+    visibility 0.45s;
+}
+.bouton-menu .bouton {
+  box-shadow: 0 0 0 3px #fff;
+}
+.bouton-menu[data-cache] {
+  transform: translateY(-110px);
+  visibility: hidden;
+}
+@media (max-width: 1023px) {
+  .entete nav {
+    display: none;
+  }
+  .bouton-menu .bouton {
+    min-height: 48px;
+    padding: 0 20px;
+  }
+  .bouton-menu[data-cache] {
+    transform: none;
+    visibility: visible;
+  }
+}
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: none;
+  color: #fff;
+  overflow: hidden;
+}
+.menu > div {
+  position: absolute;
+  inset: 0;
+  background: var(--color-noir);
+  overflow: hidden auto;
+  padding: 20px var(--spacing-marge) 0;
+}
+.menu ul a {
+  display: inline-block;
+  padding: 0.08em 0;
+  font: 900 clamp(44px, min(12vw, 11svh), 110px) / 1 var(--font-titre);
+  letter-spacing: -0.025em;
+}
+.menu ul a:hover {
+  color: #ff8d8d;
+}
+.menu .rond {
+  position: absolute;
+  right: -6vmin;
+  bottom: -14vmin;
+  width: min(62vmin, 560px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--color-bleu);
+}
+
+/* Curseur : une pastille qui s'agrandit sur ce qui s'ouvre. */
+.curseur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  border-radius: 50%;
+  background: var(--color-noir);
+  color: #fff;
+  pointer-events: none;
+  display: none;
+  place-items: center;
+  text-align: center;
+  font: 700 20px/1.1 var(--font-titre);
+  will-change: transform;
+}
+.curseur span {
+  opacity: 0;
+  width: 104px;
+  flex: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .curseur {
+    display: grid;
+  }
+  .curseur.sombre {
+    background: #fff;
+  }
+}
+
+/* Passage d'une page à l'autre : le slash rouge balaie l'écran. */
+.balayage {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--color-rouge);
+  visibility: hidden;
+  will-change: clip-path;
+}
+
+.pied {
+  position: relative;
+  background: var(--color-noir);
+  color: #fff;
+  padding: 72px var(--spacing-marge) 36px;
+}
+.pied ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  font-weight: 600;
+}
+.pied ul a {
+  display: inline-block;
+  padding: 8px 0;
+}
+.pied ul a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.pied .geant {
+  overflow: hidden;
+  margin-block: 40px 28px;
+}
+.pied .geant svg {
+  display: block;
+  width: 100%;
+}
+
+/* Page introuvable */
+.perdu {
+  position: relative;
+  min-height: max(100svh, 620px);
+  overflow: hidden;
+}
+.perdu .nombre {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  font: 900 min(52vw, 92svh) / 0.8 var(--font-titre);
+  letter-spacing: -0.05em;
+  color: var(--color-rouge);
+}
+.perdu .mascotte {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: min(74svh, 62vw);
+  width: min(56svh, 47vw);
+  transform: translateX(-50%);
+}
+.perdu .texte {
+  position: absolute;
+  left: var(--spacing-marge);
+  bottom: 48px;
+  max-width: 15em;
+}
+@media (max-width: 820px) {
+  .perdu .nombre {
+    top: 30%;
+    font-size: 58vw;
+  }
+  .perdu .mascotte {
+    height: 104vw;
+    width: 78vw;
+    max-height: 48svh;
+    bottom: 0;
+  }
+  .perdu .texte {
+    top: 96px;
+    bottom: auto;
+    right: var(--spacing-marge);
+    z-index: 2;
+    max-width: none;
+  }
+  .perdu .nombre {
+    top: 58%;
+  }
+}
