@@ -27,3 +27,7 @@ L'intro ne se joue qu'une fois par visite. Pour la revoir, ouvrez le site dans u
 ## Formulaire de contact
 
 Copiez `.env.example` en `.env.local` et remplissez `RESEND_API_KEY` et `CONTACT_EMAIL`. Tant que ces deux valeurs manquent, le formulaire répond qu'il n'est pas branché. Les fichiers `.env` ne partent jamais sur GitHub.
+
+## Version de relecture
+
+Chaque envoi sur `main` publie le site sur https://yepeleya.github.io/portfolio-tenena/. Cette version n'a pas de serveur : son formulaire n'envoie rien, et elle demande aux moteurs de recherche de ne pas l'afficher.

@@ -15,11 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  publier:
+  construire:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
     env:
       NEXT_PUBLIC_APERCU: '1'
       NEXT_PUBLIC_DOSSIER: /${{ github.event.repository.name }}
@@ -37,5 +34,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
+
+  # À part : on peut relancer la publication seule si GitHub Pages échoue.
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
       - id: pages
         uses: actions/deploy-pages@v4
