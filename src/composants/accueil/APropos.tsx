@@ -41,7 +41,7 @@ export function APropos() {
         <div>
           <TitreAnime texte="Moi, c’est Tenena." />
           <p className="mt-9 max-w-[25em] text-[clamp(20px,1.75vw,26px)] leading-[1.45]">
-            Derrière TeneLab, il y a une conviction : la qualité du code, la sécurité et l’expérience comptent autant
+            Derrière TeneLab, il y a une conviction : la qualité du code, la sécurité et l’expérience comptent autant
             que ce qui se voit.
           </p>
           <p className="mt-6 max-w-[32em] text-encre">

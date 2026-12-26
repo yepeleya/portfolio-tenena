@@ -1,4 +1,4 @@
-/** Familles d'outils : leur couleur vient du logo. */
+/** Familles d'outils : leur couleur vient du logo. */
 export const FAMILLES = {
   interface: { nom: 'Interface', fond: 'var(--color-bleu)', encre: '#fff' },
   mouvement: { nom: 'Mouvement', fond: 'var(--color-rouge)', encre: 'var(--color-noir)' },

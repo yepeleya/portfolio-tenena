@@ -233,13 +233,8 @@
   width: 104px;
   flex: none;
 }
-@media (hover: hover) and (pointer: fine) {
-  .curseur {
-    display: grid;
-  }
-  .curseur.sombre {
-    background: #fff;
-  }
+.curseur.sombre {
+  background: #fff;
 }
 
 /* Passage d'une page à l'autre : le slash rouge balaie l'écran. */

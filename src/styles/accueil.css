@@ -476,7 +476,7 @@
     height: 54vw;
     max-height: 300px;
     position: sticky;
-    top: 12px;
+    top: 84px;
     z-index: 5;
     margin-bottom: 6px;
   }
@@ -604,6 +604,10 @@
   }
   .essai {
     padding: 20px;
+  }
+  .regard .tetes {
+    aspect-ratio: 4/2.4;
+    margin-inline: -12px;
   }
   .essai.regard {
     grid-row: auto;

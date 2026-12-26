@@ -36,7 +36,7 @@ const capture = (chemin: string, alt: string, hauteur?: number): Capture => {
 
 /**
  * Les captures viennent des vraies applications, lancées depuis leur code.
- * Les textes sont rédigés d'après ce code : ils restent à relire par Tenena.
+ * Les textes sont rédigés d'après ce code : ils restent à relire par Tenena.
  */
 export const PROJETS: Projet[] = [
   {
@@ -57,7 +57,7 @@ export const PROJETS: Projet[] = [
     ),
     mobile: capture('capedig-coop/accueil-mobile', 'Page d’accueil de CAPEDIG-COOP CA sur téléphone', 4200),
     probleme:
-      'Une coopérative parle à deux publics à la fois : les partenaires qui la découvrent, et les producteurs qui ont besoin de leurs documents, des annonces et d’un contact direct.',
+      'Une coopérative parle à deux publics à la fois : les partenaires qui la découvrent, et les producteurs qui ont besoin de leurs documents, des annonces et d’un contact direct.',
     objectifs: [
       'Présenter la coopérative, ses activités et ses actualités',
       'Donner à chaque producteur un espace à lui',
@@ -67,7 +67,7 @@ export const PROJETS: Projet[] = [
       {
         titre: 'Les activités, triées par thème',
         texte:
-          'Projets agricoles, sociaux ou environnementaux : un filtre et une recherche mènent droit au bon projet.',
+          'Projets agricoles, sociaux ou environnementaux : un filtre et une recherche mènent droit au bon projet.',
         captures: [capture('capedig-coop/activites', 'Page des activités de la coopérative, avec ses filtres')],
       },
       {
@@ -109,12 +109,12 @@ export const PROJETS: Projet[] = [
     code: 'https://github.com/yepeleya/recru_plateform',
     bureau: capture(
       'bara/accueil',
-      'Page d’accueil de Bara : « Le bon bara pour chaque petit job en Côte d’Ivoire »',
+      'Page d’accueil de Bara : « Le bon bara pour chaque petit job en Côte d’Ivoire »',
       4283,
     ),
     mobile: capture('bara/accueil-mobile', 'Page d’accueil de Bara sur téléphone', 4200),
     probleme:
-      'Missions ponctuelles, jobs de vacances, coups de main : ces offres circulent de bouche à oreille. Beaucoup de candidats n’ont ni CV ni profil à montrer.',
+      'Missions ponctuelles, jobs de vacances, coups de main : ces offres circulent de bouche à oreille. Beaucoup de candidats n’ont ni CV ni profil à montrer.',
     objectifs: [
       'Créer un CV directement dans l’application',
       'Rendre chaque profil visible par métier',
@@ -124,13 +124,13 @@ export const PROJETS: Projet[] = [
       {
         titre: 'Un CV qui se dessine en direct',
         texte:
-          'Le formulaire est à gauche, le CV à droite : chaque champ rempli apparaît aussitôt dans le modèle choisi.',
+          'Le formulaire est à gauche, le CV à droite : chaque champ rempli apparaît aussitôt dans le modèle choisi.',
         captures: [capture('bara/editeur-cv', 'Éditeur de CV de Bara, avec le formulaire et l’aperçu')],
       },
       {
         titre: 'Les métiers comme porte d’entrée',
         texte:
-          'Chauffeur, graphiste, cuisinière : chaque métier a sa page, pensée pour être trouvée dans les moteurs de recherche.',
+          'Chauffeur, graphiste, cuisinière : chaque métier a sa page, pensée pour être trouvée dans les moteurs de recherche.',
         captures: [
           capture('bara/metiers-mobile', 'Liste des métiers sur téléphone'),
           capture('bara/offres-mobile', 'Offres de petits jobs sur téléphone'),
@@ -173,13 +173,13 @@ export const PROJETS: Projet[] = [
       {
         titre: 'Cinq étapes, dans l’ordre',
         texte:
-          'Filière, import, attribution, résultats, historique : l’écran ne montre que ce qui est utile à l’étape en cours.',
+          'Filière, import, attribution, résultats, historique : l’écran ne montre que ce qui est utile à l’étape en cours.',
         captures: [capture('parrainage-istc/filieres', 'Choix de la filière, première étape sur cinq')],
       },
       {
         titre: 'La même chose sur un téléphone',
         texte:
-          'Les cartes s’empilent et les zones de dépôt restent larges : pas besoin d’ordinateur pour lancer le tirage.',
+          'Les cartes s’empilent et les zones de dépôt restent larges : pas besoin d’ordinateur pour lancer le tirage.',
         captures: [
           capture('parrainage-istc/import-mobile', 'Import des listes sur téléphone'),
           capture('parrainage-istc/filieres-mobile', 'Choix de la filière sur téléphone'),
@@ -187,7 +187,7 @@ export const PROJETS: Projet[] = [
       },
     ],
     architecture: {
-      note: 'Le tirage utilise l’algorithme de Fisher-Yates : toutes les attributions possibles ont la même chance de sortir.',
+      note: 'Le tirage utilise l’algorithme de Fisher-Yates : toutes les attributions possibles ont la même chance de sortir.',
       etapes: [
         { nom: 'Navigateur', role: 'React', famille: 'interface' },
         { nom: 'Express', role: 'API', famille: 'mouvement' },

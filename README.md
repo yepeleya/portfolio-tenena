@@ -13,14 +13,14 @@ npm run dev      # http://localhost:3000
 
 ## Où changer quoi
 
-| Pour changer                                 | Fichier                                |
-| -------------------------------------------- | -------------------------------------- |
-| Le parcours, le menu, le CV, la description  | `src/contenu/site.ts`                  |
-| Les projets et leurs études de cas           | `src/contenu/projets.ts`               |
-| Les outils du laboratoire                    | `src/contenu/outils.ts`                |
-| Les captures d'écran                         | `public/captures/<projet>/`            |
-| Les couleurs et les polices                  | `src/app/globals.css`                  |
-| La mascotte 3D                               | `src/mascotte/`                        |
+| Pour changer                                | Fichier                     |
+| ------------------------------------------- | --------------------------- |
+| Le parcours, le menu, le CV, la description | `src/contenu/site.ts`       |
+| Les projets et leurs études de cas          | `src/contenu/projets.ts`    |
+| Les outils du laboratoire                   | `src/contenu/outils.ts`     |
+| Les captures d'écran                        | `public/captures/<projet>/` |
+| Les couleurs et les polices                 | `src/app/globals.css`       |
+| La mascotte 3D                              | `src/mascotte/`             |
 
 L'intro ne se joue qu'une fois par visite. Pour la revoir, ouvrez le site dans une fenêtre privée.
 

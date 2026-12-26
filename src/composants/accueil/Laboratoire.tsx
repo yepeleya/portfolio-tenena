@@ -69,7 +69,7 @@ export function Laboratoire() {
     <section ref={section} id="laboratoire" className="labo" data-fond="sombre">
       <TitreAnime texte="Le laboratoire." />
       <p className="text-brume">
-        Mes outils, rangés comme des éléments. Choisissez une case : la mascotte la regarde et la fiche change.
+        Mes outils, rangés comme des éléments. Choisissez une case : la mascotte la regarde et la fiche change.
       </p>
       <div
         ref={table}
