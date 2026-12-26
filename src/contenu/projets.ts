@@ -1,3 +1,4 @@
+import { adresse } from '@/lib/adresse';
 import type { Famille } from './outils';
 
 export type Capture = { src: string; largeur: number; hauteur: number; alt: string };
@@ -27,7 +28,7 @@ export type Projet = {
 const capture = (chemin: string, alt: string, hauteur?: number): Capture => {
   const mobile = chemin.endsWith('-mobile');
   return {
-    src: `/captures/${chemin}.webp`,
+    src: adresse(`/captures/${chemin}.webp`),
     largeur: mobile ? 640 : 1440,
     hauteur: hauteur ?? (mobile ? 1385 : 900),
     alt,
@@ -40,59 +41,54 @@ const capture = (chemin: string, alt: string, hauteur?: number): Capture => {
  */
 export const PROJETS: Projet[] = [
   {
-    slug: 'capedig-coop',
-    nom: 'CAPEDIG-COOP CA',
+    slug: 'cvnomad',
+    nom: 'CVNomad',
     phrase:
-      'Le site d’une coopérative de cacao ivoirienne, avec un espace pour ses producteurs et un back-office pour ses équipes.',
+      'Un générateur de CV qui s’adapte au pays où l’on postule : rubriques, photo et longueur suivent les usages locaux.',
     couleur: 'bleu',
     fiche: [
       { nom: 'Année', valeur: '2026' },
-      { nom: 'Type', valeur: 'Site et espace membre' },
+      { nom: 'Type', valeur: 'Application web' },
     ],
-    code: 'https://github.com/yepeleya/capedig-coop-ca',
-    bureau: capture(
-      'capedig-coop/accueil',
-      'Page d’accueil de CAPEDIG-COOP CA : des cabosses de cacao, les services et les actualités',
-      3964,
-    ),
-    mobile: capture('capedig-coop/accueil-mobile', 'Page d’accueil de CAPEDIG-COOP CA sur téléphone', 4200),
+    bureau: capture('cvnomad/accueil', 'Page d’accueil de CVNomad : « L’art du récit professionnel »', 4160),
+    mobile: capture('cvnomad/accueil-mobile', 'Page d’accueil de CVNomad sur téléphone', 4200),
     probleme:
-      'Une coopérative parle à deux publics à la fois : les partenaires qui la découvrent, et les producteurs qui ont besoin de leurs documents, des annonces et d’un contact direct.',
+      'Un CV réussi à Abidjan peut être mal reçu à Londres. La photo, la date de naissance ou le nombre de pages attendus changent d’un pays à l’autre, et peu de candidats connaissent ces règles.',
     objectifs: [
-      'Présenter la coopérative, ses activités et ses actualités',
-      'Donner à chaque producteur un espace à lui',
-      'Laisser l’équipe tout gérer sans toucher au code',
+      'Partir du pays visé, pas du modèle',
+      'Montrer à l’écran le CV que le recruteur recevra',
+      'Proposer des modèles lisibles par les logiciels de tri',
     ],
     fonctions: [
       {
-        titre: 'Les activités, triées par thème',
-        texte:
-          'Projets agricoles, sociaux ou environnementaux : un filtre et une recherche mènent droit au bon projet.',
-        captures: [capture('capedig-coop/activites', 'Page des activités de la coopérative, avec ses filtres')],
+        titre: 'Des modèles montrés remplis',
+        texte: 'Chaque modèle est présenté avec un parcours fictif complet. Le même moteur produit l’aperçu et le PDF.',
+        captures: [capture('cvnomad/modeles', 'Galerie des modèles de CV')],
       },
       {
-        titre: 'Un espace pour les producteurs',
+        titre: 'Quatorze pays, chacun ses règles',
         texte:
-          'L’inscription est confirmée par un code reçu par SMS. Le producteur retrouve ensuite ses documents et ses échanges avec la coopérative.',
+          'Une fiche par pays indique le nombre de pages, la photo, les rubriques obligatoires, et ce qu’il vaut mieux éviter.',
         captures: [
-          capture('capedig-coop/connexion-producteur-mobile', 'Connexion à l’espace producteur sur téléphone'),
-          capture('capedig-coop/accueil-mobile', 'Accueil de la coopérative sur téléphone', 4200),
+          capture('cvnomad/regles-france-mobile', 'Les règles du CV en France, sur téléphone'),
+          capture('cvnomad/pays-mobile', 'Choix du pays sur téléphone'),
         ],
       },
     ],
     architecture: {
-      note: 'Le site et le serveur sont séparés. Les espaces producteur et administration ne s’ouvrent qu’avec un jeton valide.',
+      note: 'Les règles de chaque pays vivent dans un module à part. Le site et l’API lisent la même source : une règle ne s’écrit qu’une fois.',
       etapes: [
-        { nom: 'Navigateur', role: 'React, Tailwind CSS', famille: 'interface' },
-        { nom: 'API', role: 'PHP', famille: 'donnees' },
-        { nom: 'Accès', role: 'Jetons JWT', famille: 'mouvement' },
-        { nom: 'MySQL', role: 'Requêtes préparées', famille: 'qualite' },
+        { nom: 'Next.js', role: 'Formulaire et aperçu', famille: 'interface' },
+        { nom: 'Pays', role: 'Règles partagées', famille: 'qualite' },
+        { nom: 'NestJS', role: 'API', famille: 'mouvement' },
+        { nom: 'Prisma', role: 'Accès à MySQL', famille: 'donnees' },
       ],
     },
     galerie: [
-      capture('capedig-coop/connexion-admin', 'Connexion à l’espace d’administration'),
-      capture('capedig-coop/connexion-producteur-mobile', 'Connexion producteur sur téléphone'),
-      capture('capedig-coop/activites', 'Activités et projets de la coopérative'),
+      capture('cvnomad/pays', 'Choix du pays, sur ordinateur'),
+      capture('cvnomad/modeles-mobile', 'Modèles de CV sur téléphone'),
+      capture('cvnomad/regles-france', 'Les règles du CV en France, sur ordinateur'),
+      capture('cvnomad/connexion', 'Connexion à son espace'),
     ],
   },
   {

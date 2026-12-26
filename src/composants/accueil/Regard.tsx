@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { adresse } from '@/lib/adresse';
 import { calme, gsap, petit } from '@/lib/animation';
 
 const ANGLES = 17;
@@ -94,7 +95,7 @@ export function Regard() {
           <div className="dessins">
             {Array.from({ length: TETES }, (_, i) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} src="/marque/tete.svg" alt="" loading="lazy" />
+              <img key={i} src={adresse('/marque/tete.svg')} alt="" loading="lazy" />
             ))}
           </div>
         )}

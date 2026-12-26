@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { adresse } from '@/lib/adresse';
 import type { CadreScene, Cible, SceneMascotte } from '@/mascotte/moteur';
 
 type Props = {
@@ -70,7 +71,7 @@ export function Mascotte({ cadre, cible, className = '', label, priorite, surSce
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/marque/buste.svg"
+        src={adresse('/marque/buste.svg')}
         alt=""
         fetchPriority={priorite ? 'high' : undefined}
         loading={priorite ? undefined : 'lazy'}

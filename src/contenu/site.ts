@@ -5,6 +5,8 @@ export const SITE = {
     'Tenena Yeo, créateur de TeneLab, conçoit et développe des sites et des applications, de l’interface à la base de données.',
   /** Adresse publique, à définir dans NEXT_PUBLIC_URL_SITE au moment de la mise en ligne. */
   url: process.env.NEXT_PUBLIC_URL_SITE ?? 'http://localhost:3000',
+  /** Version de relecture sur GitHub Pages : pas de serveur, donc pas d'envoi de message ni de référencement. */
+  apercu: process.env.NEXT_PUBLIC_APERCU === '1',
   /** Image affichée quand on partage un lien du site. */
   partage: { url: '/partage.jpg', width: 1200, height: 630, alt: 'L’accueil de TeneLab, avec la mascotte en 3D' },
   /** Chemin du CV dans /public. Tant qu'il est vide, les boutons « Télécharger mon CV » sont masqués. */

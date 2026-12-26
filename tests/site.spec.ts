@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const PAGES = ['/', '/realisations/capedig-coop', '/realisations/bara', '/realisations/parrainage-ae-istc'];
+const PAGES = ['/', '/realisations/cvnomad', '/realisations/bara', '/realisations/parrainage-ae-istc'];
 
 const sansIntro = (page: Page) => page.addInitScript(() => sessionStorage.setItem('intro', '1'));
 

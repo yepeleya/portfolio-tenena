@@ -16,7 +16,14 @@ const csp = [
   "frame-ancestors 'none'",
 ].join('; ');
 
-const config: NextConfig = {
+// Version de relecture sur GitHub Pages : des fichiers seuls, sans serveur (voir .github/workflows/pages.yml).
+const apercu: NextConfig = {
+  output: 'export',
+  basePath: process.env.NEXT_PUBLIC_DOSSIER,
+  images: { unoptimized: true },
+};
+
+const site: NextConfig = {
   poweredByHeader: false,
   headers: async () => [
     {
@@ -33,4 +40,4 @@ const config: NextConfig = {
   ],
 };
 
-export default config;
+export default process.env.NEXT_PUBLIC_APERCU === '1' ? apercu : site;

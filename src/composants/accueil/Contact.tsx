@@ -3,6 +3,7 @@
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import * as m from 'motion/react-m';
 import { useRef, useState, type SyntheticEvent } from 'react';
+import { SITE } from '@/contenu/site';
 import type { ErreursContact } from '@/lib/contact';
 import type { SceneMascotte } from '@/mascotte/moteur';
 import { Mascotte } from '../Mascotte';
@@ -36,6 +37,11 @@ export function Contact() {
       const lecture = schemaContact.safeParse(donnees);
       if (!lecture.success) return signaler(formulaire, lireErreurs(lecture.error));
       setErreurs({});
+      if (SITE.apercu)
+        return setEtat({
+          type: 'echec',
+          message: 'Ceci est une version de relecture : votre message n’est pas parti.',
+        });
       const reponse = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
