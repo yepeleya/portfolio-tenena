@@ -137,9 +137,9 @@ export async function planche(colonnes: number, lignes: number, taille: number, 
     for (let k = 0; k < colonnes; k++) {
       const u = (k / (colonnes - 1)) * 2 - 1;
       const v = (l / (lignes - 1)) * 2 - 1;
-      m.pose(u * 0.62, v * 0.3, u * 1.4, v * 1.2);
+      m.pose(u * 0.62, v * 0.3, Math.max(-1, Math.min(1, u * 1.4)), v);
       m.avancer(0, 0, true);
-      rendu.peindre(m, { x: 0, y: 1, h: 2.45 }, taille, taille);
+      rendu.peindre(m, { x: 0, y: 1, h: 2.65 }, taille, taille);
       x.drawImage(rendu.rendu.domElement, 0, 0, taille, taille, k * taille, l * taille, taille, taille);
     }
     await new Promise((r) => setTimeout(r));
