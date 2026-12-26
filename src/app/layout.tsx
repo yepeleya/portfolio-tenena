@@ -21,7 +21,14 @@ export const metadata: Metadata = {
   title: { default: SITE.titre, template: '%s | TeneLab' },
   description: SITE.description,
   authors: [{ name: 'Tenena Yeo' }],
-  openGraph: { type: 'website', locale: 'fr_FR', siteName: SITE.nom, title: SITE.titre, description: SITE.description },
+  openGraph: {
+    type: 'website',
+    locale: 'fr_FR',
+    siteName: SITE.nom,
+    title: SITE.titre,
+    description: SITE.description,
+    images: [SITE.partage],
+  },
   twitter: { card: 'summary_large_image' },
 };
 

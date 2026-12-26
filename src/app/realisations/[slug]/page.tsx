@@ -10,6 +10,7 @@ import { Mascotte } from '@/composants/Mascotte';
 import { Pied } from '@/composants/Pied';
 import { TitreAnime } from '@/composants/TitreAnime';
 import { PROJETS, projetSuivant, trouverProjet } from '@/contenu/projets';
+import { SITE } from '@/contenu/site';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${p.nom}, étude de cas`,
     description: p.phrase,
     alternates: { canonical: `/realisations/${slug}` },
-    openGraph: { type: 'article', title: p.nom, description: p.phrase },
+    openGraph: { type: 'article', title: p.nom, description: p.phrase, images: [SITE.partage] },
   };
 }
 
